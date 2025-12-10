@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Popup Blocker Test</title>
+
+    <style>
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            min-height: 100vh;
+
+            background-color: #f0f0f0;
+
+            margin: 0;
+
+        }
+
+        .container {
+
+            background-color: #fff;
+
+            padding: 30px;
+
+            border-radius: 8px;
+
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+            text-align: center;
+
+        }
+
+        button {
+
+            padding: 10px 20px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            background-color: #007bff;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 5px;
+
+            transition: background-color 0.3s ease;
+
+        }
+
+        button:hover {
+
+            background-color: #0056b3;
+
+        }
+
+        #message {
+
+            margin-top: 20px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+        }
+
+        .success {
+
+            color: green;
+
+        }
+
+        .failure {
+
+            color: red;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Popup Blocker Test</h1>
+
+        <p>Click the button below to test your browser's popup blocker.</p>
+
+        <button onclick="testPopup()">Test Popup</button>
+
+        <div id="message"></div>
+
+    </div>
+
+
+
+    <script>
+
+        function testPopup() {
+
+            let popupWindow = window.open('about:blank', '_blank', 'width=300,height=200');
+
+            const messageElement = document.getElementById('message');
+
+
+
+            if (popupWindow) {
+
+                // If popupWindow is not null, a window was successfully opened (or attempted)
+
+                // We need a slight delay to allow the browser to potentially block it
+
+                setTimeout(() => {
+
+                    if (popupWindow.closed) {
+
+                        messageElement.textContent = "Popup blocked! Please disable your popup blocker for this site.";
+
+                        messageElement.className = "failure";
+
+                    } else {
+
+                        popupWindow.document.write('<h1>Success! Popup Opened!</h1>');
+
+                        popupWindow.focus();
+
+                        messageElement.textContent = "Popup opened successfully!";
+
+                        messageElement.className = "success";
+
+                        // Optionally, close the popup after a few seconds
+
+                        setTimeout(() => {
+
+                            popupWindow.close();
+
+                        }, 3000);
+
+                    }
+
+                }, 100); // Small delay to allow blocker to act
+
+            } else {
+
+                // If popupWindow is null, the popup was immediately blocked
+
+                messageElement.textContent = "Popup blocked! Please disable your popup blocker for this site.";
+
+                messageElement.className = "failure";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
